@@ -23,13 +23,17 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 
 - **Division labels** follow World Taekwondo's results format with the class after the gender: `Men K44 -58kg`, `Women K41 -47kg`. Results before the September 2021 rule change keep their printed class and weight (K41 to K44, men -61/-75/+75kg, women -49/-58/+58kg); they are not mapped to the current weights.
 - **Levels** carry the WT grade: `Para Grand Prix, G6`, `Para Grand Prix Final, G10`, `World Para Championships, G14`, and so on.
-- **Round codes:** R64, R32, R16, QF, SF, BR (bronze medal contest), F. **Methods** as printed: PTF, RSC, WDR, DSQ, DQB and others.
-- Scores are winner first; 0:0 and 1:0 scores are stored blank.
+- **Round codes:** R64, R32, R16, QF, SF, BR (Grand Prix Final bronze medal contest), F; at the Paralympic Games, RPC (repechage) and BRZ (bronze medal contest). **Methods** as printed: PTF, PTG, PTS (Para "Win by Point Sealing"), GDP, SUP, RSC, WDR, DSQ, DQB, PUN.
+- **Placements:** World Championships place both semifinal losers third; the Paralympic Games place the two bronze contest winners third. An athlete who won a division unopposed has a gold result row and no match.
+- Scores are winner first; 0:0 and 1:0 scores are stored blank. Events scored on cumulative points (all events before 2026) have blank scores, as in the senior archive.
+- **Countries:** Russian athletes competing under neutral codes (RTU, RPC, NPA) are stored as RUS.
+- **Names** are kept as printed, except where the same athlete was printed differently across events (case, spacing, a truncation or an extra given name or surname); those are stored under one spelling.
 
 ## Batches
 
 | Batch | Events | Rows |
 | --- | --- | --- |
 | 1 | 2026 Roma, Muju and Paris Para Grand Prix; 2026 World Para Championships (Muju); 2026 Astana Para Grand Prix Final | 5 events, 602 results, 557 matches |
+| 2 | 2020 Tokyo Paralympic Games; 2021 World Para Championships (Istanbul); 2023 World Para Championships (Veracruz); 2024 Paris Paralympic Games | 4 events, 579 results, 617 matches |
 
-Batch files are in `data/`.
+Batch files are in `data/`. The batch 1 files were updated when batch 2 was loaded, to carry the merged name spellings.
