@@ -1,0 +1,35 @@
+# USA Taekwondo Para Results Archive
+
+A static front end for the Para taekwondo results database. The database is a Google Sheet; this site reads it and never writes to it. Scope: Para taekwondo kyorugi, all sport classes (K41 to K44), national and international events, 2017 onward. Para poomsae is not included.
+
+This is the Para counterpart of the Academy Results Archive (`stephenlambdin/academy-results-archive`) and uses the same code, sheet layout and import rules. The two archives are kept separate: Para results are never added to the senior archive.
+
+## Setup
+
+- **Sheet:** "Para Results Archive", ID `12fF1wlRh-xjYRf-U2SrYs-5_hFuJTlTjIbIiMaRfp8s`, tabs `Events`, `Results`, `Matches`, `Roster`. Shared as "Anyone with the link: Viewer" so the site can read it.
+- **Site:** `SHEET_ID` in `index.html` points at that sheet. Published with GitHub Pages from the repository root.
+
+## Athletes tab
+
+The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in the archive, one card per printed name and country, with gender and sport classes taken from the divisions they fought in. Adding rows to `Roster` (Display Name, Member No, Gender, NOC, Photo) switches the tab to a curated list instead.
+
+## Data model
+
+| Tab | Columns |
+| --- | --- |
+| Events | EventID, Event Name, Start Date (YYYY-MM-DD), Location, Level |
+| Results | EventID, Division, Athlete, NOC, Placement (1, 2, 3, or blank) |
+| Matches | EventID, Division, Round, Match No, Winner, Winner NOC, Loser, Loser NOC, Method, Score (winner first) |
+
+- **Division labels** follow World Taekwondo's results format with the class after the gender: `Men K44 -58kg`, `Women K41 -47kg`. Results before the September 2021 rule change keep their printed class and weight (K41 to K44, men -61/-75/+75kg, women -49/-58/+58kg); they are not mapped to the current weights.
+- **Levels** carry the WT grade: `Para Grand Prix, G6`, `Para Grand Prix Final, G10`, `World Para Championships, G14`, and so on.
+- **Round codes:** R64, R32, R16, QF, SF, BR (bronze medal contest), F. **Methods** as printed: PTF, RSC, WDR, DSQ, DQB and others.
+- Scores are winner first; 0:0 and 1:0 scores are stored blank.
+
+## Batches
+
+| Batch | Events | Rows |
+| --- | --- | --- |
+| 1 | 2026 Roma, Muju and Paris Para Grand Prix; 2026 World Para Championships (Muju); 2026 Astana Para Grand Prix Final | 5 events, 602 results, 557 matches |
+
+Batch files are in `data/`.

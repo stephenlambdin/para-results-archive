@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Results Archive | USA Taekwondo</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Results">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --black:#1F1E42; --gold:#B12334; --hi:#FFFFFF; --medal:#D9A82E; --bronze:#A6672E; --brand:#3E3B6F; --white:#FFFFFF; --paper:#F3F4F8; --line:#D8DBE6; --faint:#ECEEF4; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:'Montserrat','Helvetica Neue',Arial,sans-serif; background:var(--paper); color:var(--black); }
+  .bebas { font-family:'Bebas Neue','Arial Narrow',sans-serif; letter-spacing:0.04em; }
+  header { background:var(--black); color:var(--white); }
+  .wrap { max-width:920px; margin:0 auto; padding:0 16px; }
+  .head-row { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:20px 0 14px; }
+  .head-row img { width:84px; height:84px; }
+  .eyebrow { color:var(--gold); font-size:10px; font-weight:700; letter-spacing:0.28em; }
+  h1 { font-family:'Bebas Neue',sans-serif; font-size:44px; line-height:1; letter-spacing:0.04em; margin-top:2px; }
+  h1 span { color:#F0566A; }
+  .sub { font-size:11px; color:#BBB; margin-top:2px; }
+  .stats { display:flex; gap:20px; margin-left:auto; text-align:right; }
+  .stat b { display:block; font-family:'Bebas Neue',sans-serif; font-size:30px; line-height:1; color:var(--hi); font-weight:400; }
+  .stat small { font-size:9px; letter-spacing:0.2em; color:#999; text-transform:uppercase; }
+  .rule { height:3px; background:var(--gold); }
+  nav { display:flex; gap:4px; }
+  nav button { font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:0.04em; padding:8px 16px; border:none; cursor:pointer; background:transparent; color:#CCC; }
+  nav button.on { background:var(--hi); color:var(--black); }
+  main { padding:24px 0 48px; }
+  input[type=search] { width:100%; font:inherit; font-size:15px; padding:12px 16px; background:var(--white); border:2px solid var(--black); border-radius:6px; }
+  .hint { font-size:13px; color:#555; margin-top:20px; }
+  .card { background:var(--white); border:1px solid var(--line); border-radius:6px; margin-top:16px; overflow:hidden; }
+  .card-head { padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:2px solid var(--hi); }
+  .aname { font-family:'Bebas Neue',sans-serif; font-size:24px; letter-spacing:0.04em; }
+  .noc { font-size:10px; font-weight:700; background:var(--black); color:var(--hi); border-radius:3px; padding:2px 6px; vertical-align:middle; }
+  .count { font-size:11px; color:#888; }
+  .rowbtn { width:100%; text-align:left; background:none; border:none; font:inherit; cursor:pointer; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .rowbtn:hover { background:#F7F8FB; }
+  .ev-name { font-size:13px; font-weight:600; }
+  .ev-meta { font-size:11px; color:#777; }
+  .chip { font-size:10px; font-weight:700; letter-spacing:0.12em; padding:3px 8px; border-radius:3px; white-space:nowrap; min-width:82px; text-align:center; flex:none; align-self:center; box-sizing:border-box; }
+  .chip.g { background:var(--medal); color:var(--black); border:1px solid var(--medal); }
+  .chip.s { background:var(--white); color:var(--black); border:1px solid var(--black); }
+  .chip.b { color:var(--bronze); border:1px solid var(--bronze); }
+  .chip.c { color:#999; border:1px solid transparent; }
+  .divline { border-top:1px solid var(--faint); }
+  .matchlog { background:#F7F8FB; border-top:1px solid var(--faint); padding:8px 16px 12px; }
+  .matchlog h4 { font-size:10px; letter-spacing:0.18em; color:#3E3B6F; text-transform:uppercase; margin:6px 0; }
+  table.matches { width:100%; border-collapse:collapse; font-size:12px; }
+  table.matches td { padding:5px 8px 5px 0; border-bottom:1px solid var(--faint); vertical-align:top; }
+  table.matches tr:last-child td { border-bottom:none; }
+  td.rnd { font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:0.06em; width:44px; color:#444; }
+  td.res { width:34px; font-weight:700; }
+  td.res.w { color:#3E3B6F; } td.res.l { color:#999; }
+  td.score { width:90px; color:#555; white-space:nowrap; }
+  .empty { font-size:12px; color:#999; padding:6px 0; }
+  .divhead { font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:0.04em; }
+  .grid { display:grid; gap:8px; grid-template-columns:1fr; padding:12px 16px; }
+  @media(min-width:640px){ .grid { grid-template-columns:1fr 1fr; } }
+  .divcard { border:1px solid #E5DFD2; border-radius:4px; }
+  .divbody { border-top:1px solid var(--faint); padding:8px 12px; font-size:13px; max-height:340px; overflow-y:auto; }
+  .divbody li { list-style:none; display:grid; grid-template-columns:minmax(0,1fr) 44px auto; align-items:center; column-gap:8px; padding:3px 0; }
+  .divbody li .who { display:flex; align-items:center; gap:6px; min-width:0; }
+  .divbody li .noc { justify-self:center; }
+  .pline { display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0; }
+  .pline .noc { flex:none; }
+  .defw { color:#999; font-size:11px; flex:none; }
+  td.score { text-align:right; }
+  .divbody .sec { font-size:10px; letter-spacing:0.18em; color:#3E3B6F; text-transform:uppercase; margin:8px 0 4px; }
+  details.entries summary { font-size:11px; color:#3E3B6F; cursor:pointer; margin-top:8px; }
+  .toolbar { display:flex; justify-content:flex-end; margin-top:4px; }
+  .toolbar a, .toolbar button { font-size:12px; font-weight:600; color:#3E3B6F; text-decoration:underline; background:none; border:none; cursor:pointer; font-family:inherit; }
+  .error { background:var(--white); border:2px solid var(--black); border-left:6px solid var(--gold); border-radius:6px; padding:16px; font-size:13px; margin-top:16px; }
+  .pic { width:44px; height:44px; border-radius:50%; border:2px solid var(--gold); flex:none; object-fit:cover; }
+  .pic.sm { width:22px; height:22px; border-width:1px; vertical-align:middle; margin-right:6px; }
+  .namewrap { display:flex; align-items:center; gap:10px; }
+  .error code { background:var(--faint); padding:1px 4px; border-radius:3px; }
+  .loading { font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--gold); letter-spacing:0.08em; padding:24px 0; }
+  footer { background:var(--black); color:#AAA; margin-top:40px; }
+  footer .wrap { padding:14px 16px; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; }
+  .filters { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .filters button { font:inherit; font-size:11px; font-weight:600; padding:4px 10px; border-radius:99px; border:1px solid var(--line); background:var(--white); cursor:pointer; }
+  .filters button.on { background:var(--black); color:var(--hi); border-color:var(--black); }
+  .yearbar { width:100%; display:flex; align-items:center; gap:12px; margin-top:20px; padding:8px 16px; background:var(--black); color:var(--white); border:none; border-left:6px solid var(--gold); border-radius:4px; cursor:pointer; font-family:inherit; }
+  .yearbar:first-of-type { margin-top:12px; }
+  .yeartxt { font-family:'Bebas Neue',sans-serif; font-size:26px; line-height:1; letter-spacing:0.06em; color:var(--hi); }
+  .yearbar .count { color:#AAA; }
+  .yearbar .tog { margin-left:auto; font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--hi); }
+  /* Academy Athletes tab */
+  .acard .card-head { padding:14px 16px; }
+  .pic.lg { width:64px; height:64px; border-width:3px; }
+  .pic.ph { display:flex; align-items:center; justify-content:center; background:var(--faint); color:var(--gold); font-family:'Bebas Neue',sans-serif; font-size:22px; }
+  .amember { font-size:10px; color:#888; letter-spacing:0.12em; text-transform:uppercase; margin-top:2px; }
+  .cycle { display:flex; align-items:center; gap:10px; padding:6px 16px; background:var(--black); color:var(--hi); font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:0.1em; }
+  .cycle .tally { margin-left:auto; display:flex; gap:6px; }
+  .cycle .tally span { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.08em; padding:2px 7px; border-radius:3px; }
+  .cycle .tally .tg { background:var(--medal); color:var(--black); }
+  .cycle .tally .ts { background:var(--white); color:var(--black); }
+  .cycle .tally .tb { border:1px solid var(--bronze); color:var(--bronze); }
+  .cycle .tally .tn { color:#999; border:1px solid #444; }
+  .cycle .tally { flex-wrap:wrap; justify-content:flex-end; }
+  .gcell { display:inline-flex; align-items:center; gap:4px; padding-left:8px; margin-left:4px; border-left:1px solid #444; }
+  .gcell:first-child { border-left:none; padding-left:0; margin-left:0; }
+  .gcell b { font-family:'Bebas Neue',sans-serif; font-weight:400; font-size:15px; letter-spacing:0.08em; color:var(--white); margin-right:2px; }
+  .prior summary .gsum { display:flex; flex-wrap:wrap; gap:4px; justify-content:flex-end; }
+  .prior summary .gcell { border-left-color:var(--line); }
+  .prior summary .gcell b { color:#3E3B6F; }
+  .prior summary .gcell span { font-size:9px; font-weight:700; letter-spacing:0.08em; padding:1px 6px; border-radius:3px; }
+  .prior summary .tg { background:var(--medal); color:var(--black); }
+  .prior summary .ts { background:var(--white); color:var(--black); border:1px solid var(--black); }
+  .prior summary .tb { border:1px solid var(--bronze); color:var(--bronze); }
+  .prior { border-top:1px dashed var(--line); background:#F7F8FB; }
+  .prior summary { list-style:none; cursor:pointer; padding:8px 16px; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#3E3B6F; display:flex; justify-content:space-between; }
+  .prior summary::-webkit-details-marker { display:none; }
+  .prior .rowbtn { opacity:0.72; }
+  .prior .rowbtn:hover { opacity:1; }
+  .acard .empty { padding:12px 16px; }
+  .ahead { width:100%; text-align:left; background:none; border:none; font:inherit; cursor:pointer; color:inherit; border-bottom:1px solid var(--faint); }
+  .ahead:hover { background:#F7F8FB; }
+  .acard.open .ahead { border-bottom:2px solid var(--gold); }
+  .caret { font-family:'Bebas Neue',sans-serif; font-size:24px; color:var(--gold); line-height:1; }
+  .quadline { display:flex; align-items:center; gap:10px; padding:8px 16px; flex-wrap:wrap; }
+  .quadline .qlabel { font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:0.1em; color:#3E3B6F; flex:none; }
+  .quadline .tally { display:flex; flex-wrap:wrap; gap:4px 6px; flex:1; min-width:0; }
+  .quadline .tally > span:not(.gcell) { font-size:10px; font-weight:700; letter-spacing:0.08em; padding:2px 7px; border-radius:3px; }
+  .quadline .gcell { border-left-color:var(--line); }
+  .quadline .gcell b { color:var(--black); }
+  .quadline .tg { background:var(--medal); color:var(--black); } .quadline .ts { background:var(--white); color:var(--black); border:1px solid var(--black); } .quadline .tb { border:1px solid var(--bronze); color:var(--bronze); }
+  .quadline .none { font-size:11px; color:#999; font-weight:500; }
+  .quadline .export { margin-left:auto; }
+  .gcell .tg, .gcell .ts, .gcell .tb { font-size:10px; font-weight:700; letter-spacing:0.08em; padding:2px 7px; border-radius:3px; }
+  .cycle .tally .tg { background:var(--medal); color:var(--black); } .cycle .tally .ts { background:var(--white); color:var(--black); } .cycle .tally .tb { border:1px solid var(--bronze); color:var(--bronze); }
+  /* phones */
+  @media (max-width:640px) {
+    .head-row { gap:10px; padding:14px 0 10px; }
+    .head-row img { width:56px; height:56px; }
+    h1 { font-size:30px; }
+    .stats { width:100%; margin-left:0; justify-content:space-between; text-align:left; gap:8px; }
+    .stat b { font-size:22px; }
+    nav { overflow-x:auto; }
+    nav button { font-size:15px; padding:8px 10px; white-space:nowrap; }
+    main { padding:14px 0 32px; }
+    .ahead, .acard .card-head { padding:10px 12px; }
+    .pic.lg { width:52px; height:52px; }
+    .aname { font-size:20px; }
+    .headright .count { display:none; }
+    .quadline { padding:8px 12px; }
+    .quadline .qlabel { width:100%; }
+    .quadline .export { margin-left:0; width:100%; text-align:center; padding:8px; }
+    .cycle { flex-wrap:wrap; font-size:13px; padding:6px 12px; }
+    .cycle .tally { margin-left:0; width:100%; justify-content:flex-start; }
+    /* one row per grade on phones */
+    .quadline .tally, .cycle .tally, .prior summary .gsum { display:grid; grid-template-columns:1fr; gap:0; width:100%; }
+    .gcell { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:5px 0; margin:0; border-left:none; border-bottom:1px solid var(--faint); }
+    .gcell b { flex:0 0 32px; }
+    .gcell:last-child { border-bottom:none; }
+    .gcell b { margin:0; font-size:16px; }
+    .gcell > span { justify-self:start; display:inline-block; }
+    .cycle .gcell { border-bottom-color:#333; }
+    .cycle .gcell b { color:var(--hi); }
+    .prior summary .gsum { margin-top:2px; }
+    .prior summary .gcell { padding:3px 0; }
+    .quadline .qlabel { margin-bottom:2px; }
+    .rowbtn { padding:10px 12px; }
+    .prior summary { flex-wrap:wrap; gap:4px; padding:8px 12px; }
+    .prior summary .gsum { justify-content:flex-start; width:100%; }
+    .prior.sub summary, .prior.sub .rowbtn { padding-left:20px; }
+    .matchlog { padding:8px 12px 10px; }
+    table.matches { font-size:11px; }
+    td.score { width:70px; }
+    .chip { min-width:0; padding:3px 6px; font-size:9px; }
+    .card-head .aname { font-size:20px; }
+    .grid { padding:10px 12px; }
+  }
+  .prior.sub summary { padding-left:28px; background:#EEF0F6; }
+  .prior.sub .rowbtn { padding-left:28px; }
+  .export { font:inherit; font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; padding:5px 10px; border:1px solid var(--gold); border-radius:3px; background:none; color:#3E3B6F; cursor:pointer; white-space:nowrap; }
+  .export:hover { background:var(--gold); color:var(--white); border-color:var(--gold); }
+  .headright { display:flex; align-items:center; gap:10px; }
+  /* print sheet */
+  #printsheet { display:none; }
+  @media print {
+    @page { size:letter; margin:0.5in; }
+    body > *:not(#printsheet) { display:none !important; }
+    body { background:#fff; }
+    #printsheet { display:block; color:#000; font-family:'Montserrat','Helvetica Neue',Arial,sans-serif; font-size:9.5pt; }
+  }
+  /* phone PDF: the review sheet is laid out off screen and captured to a PDF (iPhone and iPad block window.print) */
+  #pdfstage { position:fixed; left:-10000px; top:0; width:720px; background:#fff; color:#000; font-family:'Montserrat','Helvetica Neue',Arial,sans-serif; font-size:9.5pt; }
+  #pdfstage .pdfpage { width:720px; background:#fff; padding:0 0 8px; }
+  #pdfstage .ps-page { page-break-before:auto; break-before:auto; }
+  .pdfmsg { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:50; background:#000; color:#fff; border:2px solid var(--hi); border-radius:8px; padding:12px 16px; font-size:14px; display:flex; gap:14px; align-items:center; box-shadow:0 6px 24px rgba(0,0,0,.35); max-width:92vw; }
+  .pdfmsg a { color:var(--white); background:var(--gold); padding:8px 14px; border-radius:6px; font-weight:700; text-decoration:none; white-space:nowrap; }
+  .pdfmsg button { background:none; border:none; color:#ccc; font-size:20px; cursor:pointer; }
+  /* review sheet styles (print and phone PDF) */
+  .ps-head { display:flex; align-items:center; gap:14px; border-bottom:3px solid #B12334; padding-bottom:10px; }
+  .ps-head img.crest { width:60px; height:60px; }
+  .ps-head .eyebrow { color:#3E3B6F; font-size:8pt; font-weight:700; letter-spacing:0.28em; }
+  .ps-head h1 { font-family:'Bebas Neue',sans-serif; font-size:26pt; line-height:1; letter-spacing:0.04em; margin:2px 0 0; }
+  .ps-head .meta { font-size:8.5pt; color:#555; margin-top:2px; }
+  .ps-head img.pic { width:64px; height:64px; margin-left:auto; border:3px solid #B12334; border-radius:50%; object-fit:cover; }
+  .ps-band { display:flex; align-items:center; gap:10px; margin-top:12px; padding:5px 10px; background:#1F1E42; color:#FFFFFF; font-family:'Bebas Neue',sans-serif; font-size:12pt; letter-spacing:0.1em; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .ps-band .sub { margin-left:auto; font-family:'Montserrat',sans-serif; font-size:7.5pt; font-weight:600; letter-spacing:0.12em; color:#B12334; text-transform:uppercase; }
+  .ps-page { page-break-before:always; break-before:page; }
+  table.ps tr.mark td { background:#EEF0F6; color:#3E3B6F; font-family:'Bebas Neue',sans-serif; font-size:10pt; letter-spacing:0.14em; padding:4px 6px; border-top:2px solid #B12334; border-bottom:2px solid #B12334; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  table.ps.gt { width:60%; margin-top:6px; }
+  table.ps.gt th { text-align:right; font-size:7.5pt; letter-spacing:0.14em; text-transform:uppercase; color:#3E3B6F; padding:3px 8px; border-bottom:2px solid #B12334; }
+  table.ps.gt th:first-child { text-align:left; }
+  table.ps.gt td { text-align:right; padding:4px 8px; font-size:10pt; }
+  table.ps.gt td.gr { text-align:left; font-family:'Bebas Neue',sans-serif; font-size:12pt; letter-spacing:0.08em; }
+  table.ps.gt td.mg { color:#3E3B6F; font-weight:700; } table.ps.gt td.ms { font-weight:700; } table.ps.gt td.mb { color:#A6672E; font-weight:700; }
+  table.ps.gt td.tot { font-weight:700; }
+  table.ps.gt tr.sum td { border-top:2px solid #000; border-bottom:none; font-weight:700; }
+  .ps-band .gcell b { color:#fff; font-size:11pt; }
+  .ps-band .tally span:not(.gcell) { font-family:'Montserrat',sans-serif; font-size:7.5pt; font-weight:700; letter-spacing:0.08em; padding:1px 6px; border-radius:3px; }
+  .ps-band .tg { background:#D9A82E; color:#000; } .ps-band .ts { background:#fff; color:#000; } .ps-band .tb { border:1px solid #D08A4E; color:#D08A4E; }
+  table.ps { width:100%; border-collapse:collapse; margin-top:4px; }
+  table.ps td { padding:3px 6px; border-bottom:1px solid #E5DFD2; vertical-align:top; }
+  table.ps td.d { width:78px; color:#555; white-space:nowrap; }
+  table.ps td.dv { width:120px; white-space:nowrap; }
+  table.ps td.lv { width:110px; color:#555; }
+  table.ps td.pl { width:66px; text-align:right; font-weight:700; letter-spacing:0.1em; font-size:8pt; }
+  table.ps td.pl.g { color:#3E3B6F; } table.ps td.pl.c { color:#999; font-weight:500; }
+  .ps-more { font-size:8pt; color:#777; padding:4px 6px; }
+  .ps-foot { margin-top:14px; border-top:1px solid #B12334; padding-top:6px; font-size:7.5pt; color:#777; letter-spacing:0.1em; text-transform:uppercase; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="head-row">
+      <img src="data:image/png;base64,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" alt="USA Taekwondo logo">
+      <div>
+        <div class="eyebrow">USA TAEKWONDO · PARA TAEKWONDO</div>
+        <h1>PARA RESULTS <span>ARCHIVE</span></h1>
+        <div class="sub">Para Taekwondo Kyorugi, K41 to K44 · National &amp; International Events</div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="wrap"><nav>
+    <button id="tab-search" class="on">SEARCH ATHLETES</button>
+    <button id="tab-academy">ATHLETES</button>
+    <button id="tab-events">EVENTS</button>
+  </nav></div>
+</header>
+
+<main class="wrap">
+  <div id="app"><div class="loading">LOADING THE ARCHIVE</div></div>
+</main>
+
+<footer>
+  <div class="rule"></div>
+  <div class="wrap">USA Taekwondo · Para results archive</div>
+</footer>
+
+<script>
+/* ================================================================
+   CONFIG: paste your Google Sheet ID between the quotes below.
+   The ID is the long string in the sheet URL:
+   docs.google.com/spreadsheets/d/  THIS PART  /edit
+   The sheet must be shared as "Anyone with the link: Viewer".
+   ================================================================ */
+const SHEET_ID = "12fF1wlRh-xjYRf-U2SrYs-5_hFuJTlTjIbIiMaRfp8s";
+
+/* Folder in this repo that holds Academy athlete headshots.
+   Filenames are listed in the sheet's Roster tab. */
+const PHOTO_BASE = "photos/";
+
+/* Rankings reset. Results dated on or after this day are shown as the
+   current cycle on the Academy Athletes tab; earlier results are folded away. */
+const RANKINGS_RESET = "2026-01-01";   // Para: current season shown first
+const RESET_LABEL = "2026";
+const SEASON_YEAR = RANKINGS_RESET.slice(0, 4);
+
+/* WT G-grade for an event. Explicit "G1", "G2", "G4" in the Level column wins;
+   named tiers map to their grade. Domestic events (National, Team Trials) and
+   ungraded internationals return null and are left out of the G breakdown. */
+const G_BY_LEVEL = [
+  [/paralympic games/i, 20], [/olympic games/i, 20], [/world championships/i, 14], [/grand prix final/i, 12],
+  [/grand prix challenge/i, 4], [/grand prix/i, 6], [/president'?s cup/i, 3],
+];
+function gLevel(ev) {
+  const lv = S(ev && ev["Level"]);
+  if (/under[ -]?21|\bu21\b/i.test(lv + " " + S(ev && ev["Event Name"]))) return 4;   // U21 World Championships
+  const m = lv.match(/\bG[- ]?(\d+)\b/i);
+  if (m) return Number(m[1]);
+  for (const [re, g] of G_BY_LEVEL) if (re.test(lv)) return g;
+  return null;
+}
+function gBreakdown(rows) {
+  const byG = new Map();
+  rows.forEach(r => {
+    const p = Number(r["Placement"]);
+    if (!(p >= 1 && p <= 3)) return;
+    const g = gLevel(DB.evById[S(r["EventID"])]);
+    if (g === null) return;
+    if (!byG.has(g)) byG.set(g, [0, 0, 0]);
+    byG.get(g)[p - 1]++;
+  });
+  return [...byG.entries()].sort((a, b) => b[0] - a[0]).map(([g, c]) =>
+    '<span class="gcell"><b>G' + g + "</b>" +
+    (c[0] ? '<span class="tg">' + c[0] + " GOLD</span>" : "") +
+    (c[1] ? '<span class="ts">' + c[1] + " SILVER</span>" : "") +
+    (c[2] ? '<span class="tb">' + c[2] + " BRONZE</span>" : "") + "</span>").join("");
+}
+
+/* ---------------- data loading (gviz JSON) ---------------- */
+async function loadTab(name) {
+  const url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+    "/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent(name) + "&t=" + Date.now();
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("Could not reach the sheet (HTTP " + res.status + ")");
+  const text = await res.text();
+  const start = text.indexOf("{"), end = text.lastIndexOf("}");
+  if (start === -1) throw new Error("Unexpected response for tab " + name);
+  const j = JSON.parse(text.slice(start, end + 1));
+  if (j.status === "error") throw new Error("Sheet error on tab " + name + ": " + (j.errors && j.errors[0] && j.errors[0].detail_message || ""));
+  const labels = j.table.cols.map(c => (c.label || "").trim());
+  return j.table.rows.map(r => {
+    const o = {};
+    r.c.forEach((cell, i) => {
+      let v = cell ? cell.v : "";
+      if (typeof v === "string" && /^Date\(/.test(v)) {
+        const m = v.match(/Date\((\d+),(\d+),(\d+)/);
+        v = m ? m[1] + "-" + String(+m[2] + 1).padStart(2, "0") + "-" + String(+m[3]).padStart(2, "0") : (cell.f || v);
+      }
+      if (v === null || v === undefined) v = "";
+      o[labels[i]] = v;
+    });
+    return o;
+  }).filter(o => Object.values(o).some(v => String(v).trim() !== ""));
+}
+
+const S = v => String(v == null ? "" : v).trim();
+/* Divisions: U21 is shown as Senior, and each event lists Men lightest to heaviest, then Women (Stephen, 2026-09-27).
+   The sheet keeps its original labels; only the display and the order change. */
+const DV = d => S(d).replace(/^U21 /i, "Senior ");
+function divRank(d) {
+  const m = /(Women|Men)\s*(?:K4(\d))?\s*([-+])\s*(\d+)/i.exec(S(d));
+  if (!m) return [9, 0];
+  return [/^women/i.test(m[1]) ? 1 : 0, Number(m[2] || 9) * 10000 + Number(m[4]) + (m[3] === "+" ? 1000 : 0)];
+}
+function divCompare(a, b) { const x = divRank(a), y = divRank(b); return x[0] - y[0] || x[1] - y[1] || S(a).localeCompare(S(b)); }
+const KEY = (n, c) => S(n).toUpperCase() + "|" + S(c).toUpperCase();
+const ROUND_ORDER = { R256:0, R128:1, R64:2, R32:3, R16:4, QF:5, SF:6, BR:6.5, F:7 };
+const roundRank = r => ROUND_ORDER[S(r).toUpperCase()] ?? 99;
+
+function fmtDate(d) {
+  d = S(d);
+  const dt = new Date(d + "T00:00:00");
+  if (isNaN(dt)) return d;
+  const opts = { month: "long", day: "numeric" };
+  if (dt.getFullYear() !== new Date().getFullYear()) opts.year = "numeric";
+  return dt.toLocaleDateString("en-US", opts);
+}
+function flip(score) {
+  const parts = S(score).split(":");
+  return parts.length === 2 ? parts[1].trim() + ":" + parts[0].trim() : S(score);
+}
+const escA = s => String(s == null ? "" : s).replace(/[&<>"]/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[ch]));   // for input values: keeps spaces
+function esc(s) { return S(s).replace(/[&<>"]/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[ch])); }
+function chip(p) {
+  p = Number(p);
+  if (p === 1) return '<span class="chip g">GOLD</span>';
+  if (p === 2) return '<span class="chip s">SILVER</span>';
+  if (p === 3) return '<span class="chip b">BRONZE</span>';
+  return '<span class="chip c">COMPETED</span>';
+}
+
+function tokens(s) { return S(s).toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean); }
+function photoFor(name, noc) {
+  if (!DB || !DB.roster) return null;
+  const nt = tokens(name), nu = S(noc).toUpperCase();
+  for (const r of DB.roster) {
+    if (S(r["NOC"]).toUpperCase() !== nu || !S(r["Photo"])) continue;
+    const rt = tokens(r["Display Name"]);
+    if (rt.length >= 2 && rt.every(t => nt.includes(t))) return PHOTO_BASE + S(r["Photo"]);
+  }
+  return null;
+}
+function pic(name, noc, small) {
+  const p = photoFor(name, noc);
+  return p ? '<img class="pic' + (small ? " sm" : "") + '" src="' + esc(p) + '" alt="" loading="lazy" onerror="this.remove()">' : "";
+}
+
+/* ---------------- de-duplication ----------------
+   Two coaches pasting the same event must not double entries.
+   Events are merged when EventID matches OR name plus date match;
+   Results and Matches rows are then collapsed on their natural keys. */
+function dedupe(events, results, matches) {
+  const canon = {};            // any EventID -> canonical EventID
+  const seenEv = new Map();    // "name|date" -> canonical EventID
+  const keptEvents = [];
+  events.forEach(e => {
+    const id = S(e["EventID"]);
+    const nk = S(e["Event Name"]).toUpperCase().replace(/\s+/g, " ") + "|" + S(e["Start Date"]);
+    if (canon[id]) return;                       // exact duplicate EventID row
+    if (seenEv.has(nk)) { canon[id] = seenEv.get(nk); return; }  // same event, different ID
+    canon[id] = id; seenEv.set(nk, id); keptEvents.push(e);
+  });
+  const cid = id => canon[S(id)] || S(id);
+  const seenR = new Map();
+  results.forEach(r => {
+    const k = cid(r["EventID"]) + "|" + S(r["Division"]).toUpperCase() + "|" + KEY(r["Athlete"], r["NOC"]);
+    const prev = seenR.get(k);
+    if (!prev || (!S(prev["Placement"]) && S(r["Placement"]))) seenR.set(k, r);  // prefer the row that carries a placement
+  });
+  const seenM = new Map();
+  matches.forEach(m => {
+    const k = cid(m["EventID"]) + "|" + S(m["Division"]).toUpperCase() + "|" + S(m["Round"]).toUpperCase() +
+              "|" + KEY(m["Winner"], m["Winner NOC"]) + "|" + KEY(m["Loser"], m["Loser NOC"]);
+    if (!seenM.has(k)) seenM.set(k, m);
+  });
+  const fix = rows => rows.map(r => Object.assign({}, r, { EventID: cid(r["EventID"]) }));
+  return { events: keptEvents, results: fix([...seenR.values()]), matches: fix([...seenM.values()]) };
+}
+
+/* ---------------- state ---------------- */
+let DB = null;
+let tab = "search";
+let query = "";
+let openKeys = new Set();
+let closedYears = new Set();
+let yearsInitialized = false;
+let evQuery = "";
+let focusId = null;           // input to focus after the next full render (only on a tab switch)
+
+async function boot() {
+  try {
+    const [events, results, matches, roster] = await Promise.all([
+      loadTab("Events"), loadTab("Results"), loadTab("Matches"),
+      loadTab("Roster").catch(() => []),
+    ]);
+    const d = dedupe(events, results, matches);
+    const evById = {};
+    d.events.forEach(e => { evById[S(e["EventID"])] = e; });
+    DB = { events: d.events, results: d.results, matches: d.matches, roster, evById };
+    if (!DB.roster.length) DB.roster = everyone(DB.results);
+    renderStats();
+    render();
+  } catch (err) {
+    document.getElementById("app").innerHTML =
+      '<div class="error"><b>Could not load the archive.</b><br>' + esc(err.message) +
+      '<br><br>Checklist: the Sheet ID is pasted into <code>SHEET_ID</code> in index.html, the sheet is shared as ' +
+      '"Anyone with the link: Viewer", and the tabs are named exactly <code>Events</code>, <code>Results</code>, and <code>Matches</code>.</div>';
+  }
+}
+
+function renderStats() {
+  const names = new Set(DB.results.map(r => KEY(r["Athlete"], r["NOC"])));
+  document.getElementById("stats").innerHTML =
+    [["Events", DB.events.length], ["Athletes", names.size], ["Results", DB.results.length]]
+      .map(([l, v]) => '<div class="stat"><b>' + v + "</b><small>" + l + "</small></div>").join("");
+}
+
+/* ---------------- athlete search ---------------- */
+function athleteMatches(name, noc, eventId, division) {
+  const mine = DB.matches.filter(m =>
+    S(m["EventID"]) === eventId && S(m["Division"]) === division &&
+    (KEY(m["Winner"], m["Winner NOC"]) === KEY(name, noc) || KEY(m["Loser"], m["Loser NOC"]) === KEY(name, noc))
+  );
+  mine.sort((a, b) => roundRank(a["Round"]) - roundRank(b["Round"]));
+  return mine.map(m => {
+    const won = KEY(m["Winner"], m["Winner NOC"]) === KEY(name, noc);
+    return {
+      round: S(m["Round"]).toUpperCase(),
+      won,
+      opp: won ? S(m["Loser"]) : S(m["Winner"]),
+      oppNoc: won ? S(m["Loser NOC"]) : S(m["Winner NOC"]),
+      method: S(m["Method"]).toUpperCase(),
+      score: won ? S(m["Score"]) : flip(m["Score"]),
+    };
+  });
+}
+
+function renderSearch() {
+  return '<input type="search" id="q" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Search by athlete name or country code (PARK, KIM Min, or USA)" value="' + escA(query) + '">' +
+         '<div id="sres">' + searchResults() + "</div>";
+}
+function searchResults() {
+  let html = "";
+  const q = query.trim().toUpperCase().replace(/\s+/g, " ");
+  const words = q.split(" ").filter(Boolean);
+  if (q.length < 2) {
+    html += '<p class="hint">Type at least two letters of a name. Every competitor in the archive is searchable, medalists and non-medalists alike. Open an event under an athlete to see their full match log.</p>';
+  } else {
+    const map = new Map();
+    DB.results.forEach(r => {
+      const n = S(r["Athlete"]), c = S(r["NOC"]);
+      const N = n.toUpperCase();
+      if ((words.length > 1 ? words.every(w => N.includes(w)) : N.includes(q)) || c.toUpperCase() === q) {
+        const k = KEY(n, c);
+        if (!map.has(k)) map.set(k, { name: n, noc: c, rows: [] });
+        map.get(k).rows.push(r);
+      }
+    });
+    const list = [...map.values()].slice(0, 50);
+    list.sort((a, b) => a.name.localeCompare(b.name));
+    if (!list.length) html += '<p class="hint">No athletes match "' + esc(query) + '". Check the spelling as printed on the draw sheet, or add more event results to the sheet.</p>';
+    list.forEach(a => {
+      a.rows.sort((x, y) => S(DB.evById[S(y["EventID"])] && DB.evById[S(y["EventID"])]["Start Date"]).localeCompare(S(DB.evById[S(x["EventID"])] && DB.evById[S(x["EventID"])]["Start Date"])));
+      html += '<div class="card"><div class="card-head"><div class="namewrap">' + pic(a.name, a.noc) +
+              '<div><span class="aname">' + esc(a.name) + '</span> <span class="noc">' + esc(a.noc) + '</span></div></div>' +
+              '<span class="count">' + a.rows.length + " result" + (a.rows.length !== 1 ? "s" : "") + "</span></div>";
+      a.rows.forEach(r => {
+        const evId = S(r["EventID"]), div = S(r["Division"]);
+        const ev = DB.evById[evId] || {};
+        const k = KEY(a.name, a.noc) + "@" + evId + "@" + div;
+        const open = openKeys.has(k);
+        html += '<div class="divline"><button class="rowbtn" data-toggle="' + esc(k) + '">' +
+                '<span><span class="ev-name">' + esc(ev["Event Name"] || evId) + '</span><br>' +
+                '<span class="ev-meta">' + esc(fmtDate(ev["Start Date"])) + " · " + esc(DV(div)) + (ev["Level"] ? " · " + esc(ev["Level"]) : "") + "</span></span>" +
+                chip(r["Placement"]) + "</button>";
+        if (open) {
+          const log = athleteMatches(a.name, a.noc, evId, div);
+          html += '<div class="matchlog"><h4>Match log</h4>';
+          if (!log.length) {
+            html += '<p class="empty">No match data loaded for this division yet. Run the event PDF through the import workflow to add it.</p>';
+          } else {
+            html += '<table class="matches">' + log.map(m =>
+              "<tr><td class=\"rnd\">" + esc(m.round) + "</td>" +
+              '<td class="res ' + (m.won ? "w\">W" : "l\">L") + "</td>" +
+              '<td><div class="pline"><span class="defw">' + (m.won ? "def." : "lost to") + "</span> " + esc(m.opp) + ' <span class="noc">' + esc(m.oppNoc) + "</span></div></td>" +
+              '<td class="score">' + esc(m.method) + " " + esc(m.score) + "</td></tr>"
+            ).join("") + "</table>";
+          }
+          html += "</div>";
+        }
+        html += "</div>";
+      });
+      html += "</div>";
+    });
+  }
+  return html;
+}
+
+/* ---------------- Athletes tab ----------------
+   Para (Stephen, Dec 5 2026): no curated roster for now, so the tab lists everyone in the
+   archive. Each athlete is one printed name plus country; gender and sport classes come from
+   the divisions they fought in. Add rows to the Roster tab later to curate it instead. */
+let athQuery = "";
+function everyone(results) {
+  const m = new Map();
+  results.forEach(r => {
+    const k = KEY(r["Athlete"], r["NOC"]);
+    if (!m.has(k)) m.set(k, { "Display Name": S(r["Athlete"]), "NOC": S(r["NOC"]), "Gender": "", "Member No": "", "Photo": "", _exact: true, _classes: new Set() });
+    const a = m.get(k), dv = S(r["Division"]);
+    if (!a["Gender"]) a["Gender"] = /^women/i.test(dv) ? "F" : /^men/i.test(dv) ? "M" : "";
+    const c = /\bK4\d\b/i.exec(dv); if (c) a._classes.add(c[0].toUpperCase());
+  });
+  return [...m.values()];
+}
+/* ---------------- Academy athletes ---------------- */
+function rosterResults(r) {
+  if (r._exact) {               // athlete built from the Results tab: exact printed name and country
+    const k = KEY(r["Display Name"], r["NOC"]);
+    const dt0 = x => S(DB.evById[S(x["EventID"])] && DB.evById[S(x["EventID"])]["Start Date"]);
+    return DB.results.filter(x => KEY(x["Athlete"], x["NOC"]) === k).sort((x, y) => dt0(y).localeCompare(dt0(x)));
+  }
+  const rt = tokens(r["Display Name"]), nu = S(r["NOC"]).toUpperCase();
+  if (rt.length < 2) return [];
+  const rows = DB.results.filter(x => S(x["NOC"]).toUpperCase() === nu && rt.every(t => tokens(x["Athlete"]).includes(t)));
+  const dt = x => S(DB.evById[S(x["EventID"])] && DB.evById[S(x["EventID"])]["Start Date"]);
+  rows.sort((x, y) => dt(y).localeCompare(dt(x)));
+  return rows;
+}
+function resultRow(r, keyPrefix) {
+  const evId = S(r["EventID"]), div = S(r["Division"]);
+  const ev = DB.evById[evId] || {};
+  const k = keyPrefix + KEY(r["Athlete"], r["NOC"]) + "@" + evId + "@" + div;
+  const open = openKeys.has(k);
+  let html = '<div class="divline"><button class="rowbtn" data-toggle="' + esc(k) + '">' +
+    '<span><span class="ev-name">' + esc(ev["Event Name"] || evId) + '</span><br>' +
+    '<span class="ev-meta">' + esc(fmtDate(ev["Start Date"])) + " · " + esc(DV(div)) + (ev["Level"] ? " · " + esc(ev["Level"]) : "") + "</span></span>" +
+    chip(r["Placement"]) + "</button>";
+  if (open) {
+    const log = athleteMatches(S(r["Athlete"]), S(r["NOC"]), evId, div);
+    html += '<div class="matchlog"><h4>Match log</h4>';
+    if (!log.length) html += '<p class="empty">No match data loaded for this division yet.</p>';
+    else html += '<table class="matches">' + log.map(m =>
+      '<tr><td class="rnd">' + esc(m.round) + "</td>" +
+      '<td class="res ' + (m.won ? 'w">W' : 'l">L') + "</td>" +
+      '<td><div class="pline"><span class="defw">' + (m.won ? "def." : "lost to") + "</span> " + esc(m.opp) + ' <span class="noc">' + esc(m.oppNoc) + "</span></div></td>" +
+      '<td class="score">' + esc(m.method) + " " + esc(m.score) + "</td></tr>").join("") + "</table>";
+    html += "</div>";
+  }
+  return html + "</div>";
+}
+function renderAcademy() {
+  if (!DB.roster || !DB.roster.length) return '<p class="hint">No athletes in the archive yet.</p>';
+  let html = '<input type="search" id="aq" autocomplete="off" spellcheck="false" placeholder="Filter athletes by name, country code or class (USA, K41, NAIMOVA)" value="' + escA(athQuery) + '">' +
+    '<div id="ares">' + academyList() + "</div>";
+  return html;
+}
+function academyList() {
+  const aw = athQuery.trim().toUpperCase().split(/\s+/).filter(Boolean);
+  const hit = r => !aw.length || aw.every(w => (S(r["Display Name"]).toUpperCase() + " " + S(r["NOC"]).toUpperCase() + " " + [...(r._classes || [])].join(" ")).includes(w));
+  let html = '<p class="hint" style="margin-top:12px">Every athlete in the archive, by printed name and country. ' + esc(SEASON_YEAR) + ' results are shown first; open "Full ' + SEASON_YEAR + ' results" and "Before ' + SEASON_YEAR + '" for earlier years. Medal counts are broken down by WT G-grade; domestic events are not counted. Export PDF prints a two-page review sheet.</p>';
+  const groups = [["MEN", r => /^m/i.test(S(r["Gender"]))], ["WOMEN", r => /^f|^w/i.test(S(r["Gender"]))], ["UNASSIGNED", r => !/^m|^f|^w/i.test(S(r["Gender"]))]];
+  groups.forEach(([label, test]) => {
+    const list = DB.roster.filter(test).filter(hit).sort((a, b) => S(a["Display Name"]).localeCompare(S(b["Display Name"])));
+    if (!list.length) return;
+    const gk = "grp@" + label, gopen = openKeys.has(gk) || (aw.length > 0 && list.length <= 40);      // collapsed unless opened or filtered down
+    html += '<button class="yearbar" data-toggle="' + esc(gk) + '" aria-expanded="' + gopen + '"><span class="yeartxt">' + label + '</span><span class="count">' + list.length + " athlete" + (list.length !== 1 ? "s" : "") + '</span><span class="tog">' + (gopen ? "–" : "+") + "</span></button>";
+    if (!gopen) return;
+    list.forEach(r => {
+      const name = S(r["Display Name"]), noc = S(r["NOC"]);
+      const rows = rosterResults(r);
+      const dt = x => S(DB.evById[S(x["EventID"])] && DB.evById[S(x["EventID"])]["Start Date"]);
+      const cur = rows.filter(x => dt(x) >= RANKINGS_RESET);
+      const y26 = rows.filter(x => dt(x) < RANKINGS_RESET && dt(x).slice(0, 4) === SEASON_YEAR);
+      const old = rows.filter(x => dt(x).slice(0, 4) < SEASON_YEAR);
+      const photo = S(r["Photo"]) ? '<img class="pic lg" src="' + esc(PHOTO_BASE + S(r["Photo"])) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;pic lg ph&quot;>' + esc(name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase()) + '</div>\'">'
+                                   : '<div class="pic lg ph">' + esc(name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase()) + "</div>";
+      const rk = KEY(name, noc);
+      const ak = "ath@" + rk, aopen = openKeys.has(ak);
+      const quad = rows.filter(x => dt(x) >= QUAD_START);
+      html += '<div class="card acard' + (aopen ? " open" : "") + '"><button class="card-head ahead" data-toggle="' + esc(ak) + '" aria-expanded="' + aopen + '"><div class="namewrap">' + photo +
+        '<div><span class="aname">' + esc(name) + '</span> <span class="noc">' + esc(noc) + '</span>' +
+        (S(r["Member No"]) ? '<div class="amember">Member ' + esc(r["Member No"]) + "</div>" : "") +
+        (r._classes && r._classes.size ? '<div class="amember">' + esc([...r._classes].sort().join(" · ")) + "</div>" : "") + "</div></div>" +
+        '<span class="headright"><span class="count">' + rows.length + " result" + (rows.length !== 1 ? "s" : "") + '</span><span class="caret">' + (aopen ? "–" : "+") + "</span></span></button>";
+      html += '<div class="quadline"><span class="qlabel">2025–28 Cycle</span><span class="tally">' + (gBreakdown(quad) || '<span class="none">No G-graded medals yet</span>') + '</span>' +
+        '<button class="export" data-export="' + esc(rk) + '">Export PDF</button></div>';
+      if (!aopen) { html += "</div>"; return; }
+      html += '<div class="cycle">' + esc(SEASON_YEAR) + ' season<span class="tally">' + gBreakdown(cur) + "</span></div>";
+      if (!cur.length) html += '<p class="empty">No results this season yet.</p>';
+      cur.forEach(x => { html += resultRow(x, "ac@"); });
+      if (y26.length || old.length) {
+        const fk = "full@" + rk;
+        html += '<details class="prior"' + (openKeys.has(fk) ? " open" : "") + '><summary data-ptoggle="' + esc(fk) + '"><span>Full ' + SEASON_YEAR + ' results · ' + (cur.length + y26.length) + " result" + (cur.length + y26.length !== 1 ? "s" : "") + '</span><span class="gsum">' + gBreakdown(cur.concat(y26)) + "</span></summary>";
+        if (!y26.length) html += '<p class="empty">No other ' + SEASON_YEAR + ' results before the reset.</p>';
+        y26.forEach(x => { html += resultRow(x, "ay@"); });
+        if (old.length) {
+          const ok = "old@" + rk;
+          html += '<details class="prior sub"' + (openKeys.has(ok) ? " open" : "") + '><summary data-ptoggle="' + esc(ok) + '"><span>Before ' + SEASON_YEAR + ' · ' + old.length + " result" + (old.length !== 1 ? "s" : "") + '</span><span class="gsum">' + gBreakdown(old) + "</span></summary>";
+          old.forEach(x => { html += resultRow(x, "ap@"); });
+          html += "</details>";
+        }
+        html += "</details>";
+      }
+      html += "</div>";
+    });
+  });
+  return html;
+}
+
+/* ---------------- two-page PDF export ---------------- */
+const QUAD_START = "2025-01-01";     // Olympic quad: Jan 1 2025 through LA 2028
+function gStats(rows) {
+  const m = new Map();
+  rows.forEach(x => {
+    const g = gLevel(DB.evById[S(x["EventID"])]);
+    if (g === null) return;
+    if (!m.has(g)) m.set(g, { ev: 0, m: [0, 0, 0] });
+    const o = m.get(g); o.ev++;
+    const p = Number(x["Placement"]); if (p >= 1 && p <= 3) o.m[p - 1]++;
+  });
+  return [...m.entries()].sort((a, b) => b[0] - a[0]);
+}
+function exportAthlete(rk) {
+  const r = DB.roster.find(x => KEY(x["Display Name"], x["NOC"]) === rk);
+  if (!r) return;
+  const name = S(r["Display Name"]), noc = S(r["NOC"]);
+  const rows = rosterResults(r);                       // newest first
+  const dt = x => S(DB.evById[S(x["EventID"])] && DB.evById[S(x["EventID"])]["Start Date"]);
+  const seasonStart = SEASON_YEAR + "-01-01";
+  const season = rows.filter(x => dt(x) >= seasonStart);
+  const quadRest = rows.filter(x => dt(x) >= QUAD_START && dt(x) < seasonStart);
+  const quadAll = rows.filter(x => dt(x) >= QUAD_START);
+  const MAX = 26;                                      // page-1 row budget (letter, 0.5in margins)
+  let budget = MAX;
+  const tr = x => {
+    const ev = DB.evById[S(x["EventID"])] || {}; const p = Number(x["Placement"]);
+    const lab = p === 1 ? "GOLD" : p === 2 ? "SILVER" : p === 3 ? "BRONZE" : "Competed";
+    return '<tr><td class="d">' + esc(fmtDate(ev["Start Date"])) + '</td><td>' + esc(ev["Event Name"] || "") + '</td><td class="dv">' + esc(DV(x["Division"])) + '</td><td class="lv">' + esc(ev["Level"] || "") + '</td><td class="pl ' + (p >= 1 && p <= 3 ? "g" : "c") + '">' + lab + "</td></tr>";
+  };
+  const marker = '<tr class="mark"><td colspan="5">Rankings reset · ' + esc(RESET_LABEL) + "</td></tr>";
+  let h = '<div class="ps-head">' + crestImg() +
+    '<div><div class="eyebrow">USA TAEKWONDO PARA · ' + SEASON_YEAR + ' ATHLETE REVIEW</div><h1>' + esc(name) + '</h1>' +
+    '<div class="meta">' + esc(noc) + (S(r["Member No"]) ? " · Member " + esc(r["Member No"]) : "") + "</div></div>" +
+    (S(r["Photo"]) ? '<img class="pic" src="' + esc(PHOTO_BASE + S(r["Photo"])) + '" alt="" onerror="this.remove()">' : "") + "</div>";
+  h += '<div class="ps-band">Competition Results<span class="sub">' + SEASON_YEAR + " season · newest first</span></div>";
+  let body = "", placed = false;
+  if (!season.length) body += marker;
+  season.forEach(x => {
+    if (!placed && dt(x) < RANKINGS_RESET) { body += marker; placed = true; }
+    if (budget-- > 0) body += tr(x);
+  });
+  if (season.length && !placed) body += marker;         // every season row is post-reset
+  h += '<table class="ps">' + body + "</table>";
+  if (!season.length) h += '<div class="ps-more">No ' + SEASON_YEAR + " results in the archive.</div>";
+  h += '<div class="ps-band">Remaining Paralympic Cycle Results<span class="sub">January 1, 2025 through December 31, ' + (Number(SEASON_YEAR) - 1) + "</span></div>";
+  if (!quadRest.length) h += '<div class="ps-more">No results in this period.</div>';
+  else {
+    const shown = quadRest.slice(0, Math.max(0, budget)); budget -= shown.length;
+    h += '<table class="ps">' + shown.map(tr).join("") + "</table>";
+    if (quadRest.length > shown.length) h += '<div class="ps-more">+ ' + (quadRest.length - shown.length) + " earlier results not shown (see the archive)</div>";
+  }
+  h += '<div class="ps-foot"><span>Para Results Archive · page 1 of 2</span><span>Generated ' + esc(today()) + "</span></div>";
+  /* ---- page 2: breakdown by grade ---- */
+  const gtable = (title, sub, list) => {
+    const st = gStats(list);
+    let t = '<div class="ps-band">' + title + '<span class="sub">' + sub + "</span></div>";
+    if (!st.length) return t + '<div class="ps-more">No G-graded events in this period.</div>';
+    const tot = { ev: 0, m: [0, 0, 0] };
+    t += '<table class="ps gt"><tr class="hd"><th>Grade</th><th>Events</th><th>Gold</th><th>Silver</th><th>Bronze</th><th>Medals</th></tr>';
+    st.forEach(([g, o]) => {
+      tot.ev += o.ev; o.m.forEach((v, i) => tot.m[i] += v);
+      const tm = o.m[0] + o.m[1] + o.m[2];
+      t += '<tr><td class="gr">G' + g + '</td><td>' + o.ev + '</td><td class="mg">' + (o.m[0] || "") + '</td><td class="ms">' + (o.m[1] || "") + '</td><td class="mb">' + (o.m[2] || "") + '</td><td class="tot">' + (tm || "") + "</td></tr>";
+    });
+    const ttm = tot.m[0] + tot.m[1] + tot.m[2];
+    t += '<tr class="sum"><td class="gr">Total</td><td>' + tot.ev + '</td><td class="mg">' + (tot.m[0] || "") + '</td><td class="ms">' + (tot.m[1] || "") + '</td><td class="mb">' + (tot.m[2] || "") + '</td><td class="tot">' + (ttm || "") + "</td></tr></table>";
+    return t;
+  };
+  h += '<div class="ps-page"><div class="ps-head"><div><div class="eyebrow">USA TAEKWONDO PARA · ' + SEASON_YEAR + ' ATHLETE REVIEW</div><h1>' + esc(name) + '</h1><div class="meta">Results by event grade · WT G-graded events only, domestic events excluded</div></div></div>';
+  h += gtable(SEASON_YEAR + " Season", "January 1 through December 31, " + SEASON_YEAR, season);
+  h += gtable("2025–2028 Paralympic Cycle", "January 1, 2025 to date", quadAll);
+  h += '<div class="ps-foot"><span>Para Results Archive · page 2 of 2</span><span>Generated ' + esc(today()) + "</span></div></div>";
+  let ps = document.getElementById("printsheet");
+  if (!ps) { ps = document.createElement("div"); ps.id = "printsheet"; document.body.appendChild(ps); }
+  ps.innerHTML = h;
+  const prevTitle = document.title;
+  document.title = name.replace(/\s+/g, "_") + "_" + SEASON_YEAR + "_Review";   // default PDF filename
+  const done = () => { document.title = prevTitle; window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  if (isTouchDevice()) { phonePdf(h, document.title + ".pdf"); document.title = prevTitle; window.removeEventListener("afterprint", done); return; }
+  const imgs = [...ps.querySelectorAll("img")].filter(i => !i.complete);
+  if (!imgs.length) window.print();
+  else { let n = imgs.length; imgs.forEach(i => { i.onload = i.onerror = () => { if (--n === 0) window.print(); }; }); }
+}
+/* iPhone and iPad (and Android) do not print reliably from a web page, so the same review sheet is drawn off screen,
+   captured with html2canvas and saved as a two-page PDF with jsPDF; a button then opens or saves the file. */
+function isTouchDevice() {
+  return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+function loadScript(src, sri) {
+  return new Promise((ok, bad) => {
+    if (document.querySelector('script[src="' + src + '"]')) return ok();
+    const t = document.createElement("script"); t.src = src; if (sri) { t.integrity = sri; t.crossOrigin = "anonymous"; } t.onload = ok; t.onerror = () => bad(new Error("could not load " + src));
+    document.head.appendChild(t);
+  });
+}
+function pdfMessage(html) {
+  let m = document.getElementById("pdfmsg");
+  if (!m) { m = document.createElement("div"); m.id = "pdfmsg"; m.className = "pdfmsg"; document.body.appendChild(m); }
+  m.innerHTML = html + '<button aria-label="Close" onclick="this.parentNode.remove()">×</button>';
+}
+async function phonePdf(h, filename) {
+  pdfMessage("<span>Making the PDF…</span>");
+  try {
+    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", "sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==");
+    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", "sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==");
+    let st = document.getElementById("pdfstage");
+    if (!st) { st = document.createElement("div"); st.id = "pdfstage"; document.body.appendChild(st); }
+    const cut = h.indexOf('<div class="ps-page">');
+    const pages = cut > 0 ? [h.slice(0, cut), h.slice(cut)] : [h];
+    st.innerHTML = pages.map(p => '<div class="pdfpage">' + p + "</div>").join("");
+    const imgs = [...st.querySelectorAll("img")];
+    await Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; })));
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const pdf = new window.jspdf.jsPDF({ unit: "pt", format: "letter" });
+    const W = 612, H = 792, M = 36, maxW = W - 2 * M, maxH = H - 2 * M;
+    const els = [...st.querySelectorAll(".pdfpage")];
+    for (let n = 0; n < els.length; n++) {
+      const c = await window.html2canvas(els[n], { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false });
+      let w = maxW, hh = c.height * maxW / c.width;
+      if (hh > maxH) { w = w * maxH / hh; hh = maxH; }
+      if (n) pdf.addPage();
+      pdf.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", M, M, w, hh);
+    }
+    st.remove();
+    const url = URL.createObjectURL(pdf.output("blob"));
+    pdfMessage('<span>PDF ready</span><a href="' + url + '" download="' + escA(filename) + '" target="_blank" rel="noopener">Open PDF</a>');
+  } catch (e) {
+    pdfMessage("<span>Could not make the PDF (" + esc(e.message) + "). Check the connection and try again.</span>");
+  }
+}
+function crestImg() { const c = document.querySelector("header img"); return c ? '<img class="crest" src="' + c.src + '" alt="">' : ""; }
+function today() { return new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); }
+
+/* ---------------- events browser ---------------- */
+function renderEvents() {
+  return '<input type="search" id="eq" autocomplete="off" spellcheck="false" placeholder="Search events by name, city, country, year or level (Dutch Open, 2025, G2)" value="' + escA(evQuery) + '">' +
+         '<div class="toolbar"><a href="https://docs.google.com/spreadsheets/d/' + SHEET_ID + '" target="_blank" rel="noopener">Open the source sheet</a></div>' +
+         '<div id="eres">' + eventsList() + "</div>";
+}
+function eventsList() {
+  let html = "";
+  const words = evQuery.trim().toUpperCase().split(/\s+/).filter(Boolean);
+  const hay = ev => [ev["Event Name"], ev["Location"], ev["Level"], ev["Start Date"], ev["EventID"]].map(S).join(" ").toUpperCase();
+  const evs = [...DB.events].filter(ev => words.every(w => hay(ev).includes(w))).sort((a, b) => S(b["Start Date"]).localeCompare(S(a["Start Date"])));
+  if (words.length) html += '<p class="hint">' + evs.length + " event" + (evs.length !== 1 ? "s" : "") + ' match "' + esc(evQuery) + '".</p>';
+  const byYear = new Map();
+  evs.forEach(ev => {
+    const y = S(ev["Start Date"]).slice(0, 4) || "Undated";
+    if (!byYear.has(y)) byYear.set(y, []);
+    byYear.get(y).push(ev);
+  });
+  const years = [...byYear.keys()];
+  if (!yearsInitialized) {          // first visit: newest year open, older years collapsed
+    years.slice(1).forEach(y => closedYears.add(y));
+    yearsInitialized = true;
+  }
+  years.forEach(year => {
+    const group = byYear.get(year);
+    const closed = !words.length && closedYears.has(year);   // a search opens every year
+    html += '<button class="yearbar" data-ytoggle="' + esc(year) + '"><span class="yeartxt">' + esc(year) + '</span>' +
+            '<span class="count">' + group.length + " event" + (group.length !== 1 ? "s" : "") + '</span>' +
+            '<span class="tog">' + (closed ? "+" : "–") + "</span></button>";
+    if (closed) return;
+    group.forEach(ev => renderEventCard(ev));
+  });
+  function renderEventCard(ev) {
+    const evId = S(ev["EventID"]);
+    const divs = [...new Set(DB.results.filter(r => S(r["EventID"]) === evId).map(r => S(r["Division"])))].sort(divCompare);
+    const k = "ev@" + evId;
+    const open = openKeys.has(k);
+    html += '<div class="card"><button class="rowbtn" data-toggle="' + esc(k) + '">' +
+            '<span><span class="ev-name">' + esc(ev["Event Name"]) + '</span><br><span class="ev-meta">' +
+            esc(fmtDate(ev["Start Date"])) + (ev["Location"] ? " · " + esc(ev["Location"]) : "") + (ev["Level"] ? " · " + esc(ev["Level"]) : "") +
+            " · " + divs.length + ' divisions</span></span><span class="divhead" style="color:var(--gold)">' + (open ? "–" : "+") + "</span></button>";
+    if (open) {
+      html += '<div class="grid" style="border-top:2px solid var(--hi)">';
+      divs.forEach(div => {
+        const rows = DB.results.filter(r => S(r["EventID"]) === evId && S(r["Division"]) === div);
+        const medals = rows.filter(r => Number(r["Placement"]) >= 1).sort((a, b) => Number(a["Placement"]) - Number(b["Placement"]));
+        const dk = "dv@" + evId + "@" + div;
+        const dopen = openKeys.has(dk);
+        html += '<div class="divcard"><button class="rowbtn" data-toggle="' + esc(dk) + '">' +
+                '<span class="divhead">' + esc(DV(div).toUpperCase()) + '</span><span class="count">' + rows.length + " competitors</span></button>";
+        if (dopen) {
+          const mts = DB.matches.filter(m => S(m["EventID"]) === evId && S(m["Division"]) === div)
+            .sort((a, b) => roundRank(a["Round"]) - roundRank(b["Round"]));
+          html += '<div class="divbody"><div class="sec">Podium</div><ul>' +
+            medals.map(r => '<li><span class="who">' + pic(r["Athlete"], r["NOC"], true) + esc(r["Athlete"]) + '</span><span class="noc">' + esc(r["NOC"]) + "</span>" + chip(r["Placement"]) + "</li>").join("") + "</ul>";
+          html += '<div class="sec">Matches</div>';
+          if (!mts.length) html += '<p class="empty">No match data loaded for this division yet.</p>';
+          else html += '<table class="matches">' + mts.map(m =>
+            '<tr><td class="rnd">' + esc(S(m["Round"]).toUpperCase()) + "</td>" +
+            '<td><div class="pline">' + esc(m["Winner"]) + ' <span class="noc">' + esc(m["Winner NOC"]) + "</span></div>" +
+            '<div class="pline"><span class="defw">def.</span> ' + esc(m["Loser"]) + ' <span class="noc">' + esc(m["Loser NOC"]) + "</span></div></td>" +
+            '<td class="score">' + esc(S(m["Method"]).toUpperCase()) + " " + esc(m["Score"]) + "</td></tr>").join("") + "</table>";
+          html += '<details class="entries"><summary>Full entry list (' + rows.length + ")</summary><ul>" +
+            rows.map(r => '<li><span class="who">' + pic(r["Athlete"], r["NOC"], true) + esc(r["Athlete"]) + '</span><span class="noc">' + esc(r["NOC"]) + "</span>" + chip(r["Placement"]) + "</li>").join("") +
+            "</ul></details></div>";
+        }
+        html += "</div>";
+      });
+      html += "</div>";
+    }
+    html += "</div>";
+  }
+  return html;
+}
+
+/* ---------------- render + events ---------------- */
+function render() {
+  document.getElementById("tab-search").className = tab === "search" ? "on" : "";
+  document.getElementById("tab-academy").className = tab === "academy" ? "on" : "";
+  document.getElementById("tab-events").className = tab === "events" ? "on" : "";
+  const app = document.getElementById("app");
+  app.innerHTML = tab === "search" ? renderSearch() : tab === "academy" ? renderAcademy() : renderEvents();
+  const q = document.getElementById("q");
+  if (q) q.addEventListener("input", e => { query = e.target.value; const r = document.getElementById("sres"); r.innerHTML = searchResults(); bind(r); });
+  const eq = document.getElementById("eq");
+  if (eq) eq.addEventListener("input", e => { evQuery = e.target.value; const r = document.getElementById("eres"); r.innerHTML = eventsList(); bind(r); });
+  const aq = document.getElementById("aq");
+  if (aq) aq.addEventListener("input", e => { athQuery = e.target.value; const r = document.getElementById("ares"); r.innerHTML = academyList(); bind(r); });
+  if (focusId && document.getElementById(focusId) && !/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+    const f = document.getElementById(focusId); f.focus(); f.setSelectionRange(f.value.length, f.value.length);
+  }
+  focusId = null;
+  bind(app);
+}
+function bind(app) {
+  app.querySelectorAll("[data-toggle]").forEach(btn => btn.addEventListener("click", () => {
+    const k = btn.getAttribute("data-toggle");
+    openKeys.has(k) ? openKeys.delete(k) : openKeys.add(k);
+    render();
+  }));
+  app.querySelectorAll("[data-export]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); exportAthlete(b.getAttribute("data-export")); }));
+  app.querySelectorAll("[data-ptoggle]").forEach(sm => sm.addEventListener("click", () => {
+    const k = sm.getAttribute("data-ptoggle");
+    openKeys.has(k) ? openKeys.delete(k) : openKeys.add(k);   // remember open/closed across re-renders
+  }));
+  app.querySelectorAll("[data-ytoggle]").forEach(btn => btn.addEventListener("click", () => {
+    const y = btn.getAttribute("data-ytoggle");
+    closedYears.has(y) ? closedYears.delete(y) : closedYears.add(y);
+    render();
+  }));
+}
+document.getElementById("tab-search").addEventListener("click", () => { tab = "search"; focusId = "q"; render(); });
+document.getElementById("tab-academy").addEventListener("click", () => { tab = "academy"; render(); });
+document.getElementById("tab-events").addEventListener("click", () => { tab = "events"; render(); });
+boot();
+</script>
+</body>
+</html>
