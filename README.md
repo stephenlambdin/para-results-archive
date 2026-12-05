@@ -26,7 +26,8 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 - **Round codes:** R64, R32, R16, QF, SF, BR (Grand Prix Final bronze medal contest), F; at the Paralympic Games, RPC (repechage) and BRZ (bronze medal contest). **Methods** as printed: PTF, PTG, PTS (Para "Win by Point Sealing"), GDP, SUP, RSC, WDR, DSQ, DQB, PUN.
 - **Placements:** World Championships place both semifinal losers third; the Paralympic Games place the two bronze contest winners third. An athlete who won a division unopposed has a gold result row and no match.
 - Scores are winner first; 0:0 and 1:0 scores are stored blank. Events scored on cumulative points (all events before 2026) have blank scores, as in the senior archive.
-- **Countries:** Russian athletes competing under neutral codes (RTU, RPC, NPA) are stored as RUS.
+- **Countries:** Russian athletes competing under neutral codes (RTU, RPC, NPA, AIN and the like) are stored as RUS. Other country codes are kept as printed, so an athlete who changed country (or competed for a refugee team) has one card per country.
+- **Medals-only events:** where no bracket results were published (2022 Paris Para Grand Prix), the event has medal rows and no matches.
 - **Names** are kept as printed, except where the same athlete was printed differently across events (case, spacing, a truncation or an extra given name or surname); those are stored under one spelling.
 
 ## Batches
@@ -35,5 +36,6 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 | --- | --- | --- |
 | 1 | 2026 Roma, Muju and Paris Para Grand Prix; 2026 World Para Championships (Muju); 2026 Astana Para Grand Prix Final | 5 events, 602 results, 557 matches |
 | 2 | 2020 Tokyo Paralympic Games; 2021 World Para Championships (Istanbul); 2023 World Para Championships (Veracruz); 2024 Paris Paralympic Games | 4 events, 579 results, 617 matches |
+| 3 | 2022 Sofia, Paris and Manchester Para Grand Prix; 2022 Riyadh Para Grand Prix Final; 2023 Paris, Veracruz and Taiyuan Para Grand Prix; 2023 Manchester Para Grand Prix Final | 8 events, 590 results, 500 matches (2022 Paris: medals only) |
 
-Batch files are in `data/`. The batch 1 files were updated when batch 2 was loaded, to carry the merged name spellings.
+Batch files are in `data/`. The batch 1 and 2 files were updated as later batches were loaded, to carry merged name spellings and country-code fixes.
