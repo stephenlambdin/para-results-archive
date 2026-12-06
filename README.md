@@ -22,12 +22,12 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 | Matches | EventID, Division, Round, Match No, Winner, Winner NOC, Loser, Loser NOC, Method, Score (winner first) |
 
 - **Division labels** follow World Taekwondo's results format with the class after the gender: `Men K44 -58kg`, `Women K41 -47kg`. Results before the September 2021 rule change keep their printed class and weight (K41 to K44, men -61/-75/+75kg, women -49/-58/+58kg); they are not mapped to the current weights.
-- **Levels** carry the WT grade: `Para Grand Prix, G6`, `Para Grand Prix Final, G10`, `World Para Championships, G14`, `Para Open Challenge, G4` (Chuncheon), `Continental Para Championships, G4`, `Paralympic Qualification Tournament, G1`; opens and President's Cups with Para divisions use the senior archive's `International, G1` to `International, G3`.
+- **Levels** carry the WT grade: `Para Grand Prix, G6`, `Para Grand Prix Final, G10`, `World Para Championships, G14`, `Para Open Challenge, G4` (Chuncheon), `Continental Para Championships, G4`, `Paralympic Qualification Tournament, G1`, `Parapan American Games Qualification Tournament, G1` (its repechage tournament has no grade of its own), `Asian Youth Para Games, G2`; opens and President's Cups with Para divisions use the senior archive's `International, G1` to `International, G3`.
 - **Round codes:** R64, R32, R16, QF, SF, BR (single bronze medal contest between the semifinal losers, as at the Grand Prix Final and the 2024 Paralympic qualifiers), F; at the Paralympic Games and the Parapan American Games, RPC (repechage) and BRZ (bronze medal contest). **Methods** as printed: PTF, PTG, PTS (Para "Win by Point Sealing"), GDP, SUP, RSC, WDR, DSQ, DQB, PUN, CSC (Para "Win by change of sport class").
 - **Placements:** World Championships place both semifinal losers third; the Paralympic Games place the two bronze contest winners third. An athlete who won a division unopposed has a gold result row and no match.
 - Scores are winner first; 0:0 and 1:0 scores are stored blank. Events scored on cumulative points (through 2024) have blank scores, as in the senior archive; events scored in rounds (from 2025) store the round score, such as 2:0 or 2:1.
 - **Countries:** Russian athletes competing under neutral codes (RTU, RPC, NPA, AIN and the like) are stored as RUS. Other country codes are kept as printed, so an athlete who changed country (or competed for a refugee team) has one card per country.
-- **Medals-only events:** where no bracket results were published (2022 Paris Para Grand Prix), the event has medal rows and no matches.
+- **Medals-only events:** where no bracket results were published (2022 Paris Para Grand Prix, Dubai 2025 Asian Youth Para Games), the event has medal rows and no matches.
 - **Names** are kept as printed, except where the same athlete was printed differently across events (case, spacing, a truncation or an extra given name or surname); those are stored under one spelling.
 
 ## Batches
@@ -43,5 +43,6 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 | 7 | 2024 African, European, Asian and Pan American qualification tournaments for the Paris 2024 Paralympic Games (Dakar, Sofia, Tai'an, Santo Domingo) | 4 events, 117 results, 96 matches |
 | 8 | 2026 U.S. Open (Las Vegas), Presidents Cup Europe (Nuremberg), Presidents Cup Oceania and Australian Open (Gold Coast), Swiss Open (St. Gallen), Brazil Open (Londrina) | 6 events, 239 results, 195 matches |
 | 9 | 2024 Bahrain Para Open (Manama); 2025 Turkish Open (Antalya), British Open (Manchester), Presidents Cup Asia (Tai'an), Rio Open, Presidents Cup Oceania and Australian Open (Gold Coast) | 7 events, 400 results, 342 matches |
+| 10 | 2022 Presidents Cup Europe (Durres); Santiago 2023 Parapan American Games qualification tournament and repechage (Rio de Janeiro); 2023 Pan Am Series Brazil; 2023 European Para Open and Solidarity Center Open (Montargis); 2024 Rio Open; Dubai 2025 Asian Youth Para Games | 8 events, 445 results, 343 matches (Dubai: medals only) |
 
 Batch files are in `data/`. Earlier batch files were updated as later batches were loaded, to carry merged name spellings and country-code fixes.
