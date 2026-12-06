@@ -49,5 +49,6 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 | 13 | 2017 Pan Am Para Open (San Jose); 2018 European Para Open (Plovdiv); 2019 African (Hurghada), Oceania (Gold Coast), Asian Para Open (Amman) and European (Bari) Para Championships | 6 events, 544 results, 463 matches |
 | 14 | 2017 World Para Championships (London); 2017 IWAS World Games (Vila Real de Santo António); 2017 WTE Open European Para Championships (Sofia); 2019 Pan Am Para Open (Portland) | 4 events, 342 results, 254 matches (Sofia: medals only) |
 | 15 | 2019 World Para Championships (Antalya); Lima 2019 Parapan American Games; 2020 Mexico Open (Mexico City) | 3 events, 131 results, 66 matches (Antalya: medals only) |
+| 16 | READY STEADY TOKYO 2019, Tokyo 2020 Paralympic test event (Chiba) | 1 event, 24 results, 32 matches |
 
 Batch files are in `data/`. Earlier batch files were updated as later batches were loaded, to carry merged name spellings and country-code fixes.
