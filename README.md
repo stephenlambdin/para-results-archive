@@ -42,5 +42,6 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 | 6 | 2021, 2022 and 2024 Pan American Para Championships (Cancun, Rio de Janeiro, Rio de Janeiro); 2021 Asian Para Open (Beirut); 2022 African Para Championships (Niamey); 2023 Oceania Para Open (Brisbane); Santiago 2023 Parapan American Games | 7 events, 344 results, 305 matches |
 | 7 | 2024 African, European, Asian and Pan American qualification tournaments for the Paris 2024 Paralympic Games (Dakar, Sofia, Tai'an, Santo Domingo) | 4 events, 117 results, 96 matches |
 | 8 | 2026 U.S. Open (Las Vegas), Presidents Cup Europe (Nuremberg), Presidents Cup Oceania and Australian Open (Gold Coast), Swiss Open (St. Gallen), Brazil Open (Londrina) | 6 events, 239 results, 195 matches |
+| 9 | 2024 Bahrain Para Open (Manama); 2025 Turkish Open (Antalya), British Open (Manchester), Presidents Cup Asia (Tai'an), Rio Open, Presidents Cup Oceania and Australian Open (Gold Coast) | 7 events, 400 results, 342 matches |
 
 Batch files are in `data/`. Earlier batch files were updated as later batches were loaded, to carry merged name spellings and country-code fixes.
