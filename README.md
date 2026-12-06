@@ -22,7 +22,7 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 | Matches | EventID, Division, Round, Match No, Winner, Winner NOC, Loser, Loser NOC, Method, Score (winner first) |
 
 - **Division labels** follow World Taekwondo's results format with the class after the gender: `Men K44 -58kg`, `Women K41 -47kg`. Results before the September 2021 rule change keep their printed class and weight (K41 to K44, men -61/-75/+75kg, women -49/-58/+58kg); they are not mapped to the current weights.
-- **Levels** carry the WT grade: `Para Grand Prix, G6`, `Para Grand Prix Final, G10`, `World Para Championships, G14`, `Para Open Challenge, G4` (Chuncheon), `Continental Para Championships, G4`, `Paralympic Qualification Tournament, G1`, and so on.
+- **Levels** carry the WT grade: `Para Grand Prix, G6`, `Para Grand Prix Final, G10`, `World Para Championships, G14`, `Para Open Challenge, G4` (Chuncheon), `Continental Para Championships, G4`, `Paralympic Qualification Tournament, G1`; opens and President's Cups with Para divisions use the senior archive's `International, G1` to `International, G3`.
 - **Round codes:** R64, R32, R16, QF, SF, BR (single bronze medal contest between the semifinal losers, as at the Grand Prix Final and the 2024 Paralympic qualifiers), F; at the Paralympic Games and the Parapan American Games, RPC (repechage) and BRZ (bronze medal contest). **Methods** as printed: PTF, PTG, PTS (Para "Win by Point Sealing"), GDP, SUP, RSC, WDR, DSQ, DQB, PUN, CSC (Para "Win by change of sport class").
 - **Placements:** World Championships place both semifinal losers third; the Paralympic Games place the two bronze contest winners third. An athlete who won a division unopposed has a gold result row and no match.
 - Scores are winner first; 0:0 and 1:0 scores are stored blank. Events scored on cumulative points (through 2024) have blank scores, as in the senior archive; events scored in rounds (from 2025) store the round score, such as 2:0 or 2:1.
@@ -41,5 +41,6 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 | 5 | 2021, 2022, 2023 and 2024 European Para Championships (Istanbul, Manchester, Rotterdam, Belgrade); 2023 and 2024 Chuncheon World Para Open Challenge | 6 events, 456 results, 390 matches |
 | 6 | 2021, 2022 and 2024 Pan American Para Championships (Cancun, Rio de Janeiro, Rio de Janeiro); 2021 Asian Para Open (Beirut); 2022 African Para Championships (Niamey); 2023 Oceania Para Open (Brisbane); Santiago 2023 Parapan American Games | 7 events, 344 results, 305 matches |
 | 7 | 2024 African, European, Asian and Pan American qualification tournaments for the Paris 2024 Paralympic Games (Dakar, Sofia, Tai'an, Santo Domingo) | 4 events, 117 results, 96 matches |
+| 8 | 2026 U.S. Open (Las Vegas), Presidents Cup Europe (Nuremberg), Presidents Cup Oceania and Australian Open (Gold Coast), Swiss Open (St. Gallen), Brazil Open (Londrina) | 6 events, 239 results, 195 matches |
 
 Batch files are in `data/`. Earlier batch files were updated as later batches were loaded, to carry merged name spellings and country-code fixes.
