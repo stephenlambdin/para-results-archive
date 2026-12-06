@@ -46,5 +46,6 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 | 10 | 2022 Presidents Cup Europe (Durres); Santiago 2023 Parapan American Games qualification tournament and repechage (Rio de Janeiro); 2023 Pan Am Series Brazil; 2023 European Para Open and Solidarity Center Open (Montargis); 2024 Rio Open; Dubai 2025 Asian Youth Para Games | 8 events, 445 results, 343 matches (Dubai: medals only) |
 | 11 | 2022 Pan Am Series III (Sao Paulo); 2023 Turkish Open (Istanbul); 2023 Presidents Cup Oceania and Australian Open (Brisbane) | 4 events, 187 results, 109 matches (Turkish Open: medals only, K44 and K41) |
 | 12 | 2018 and 2019 U.S. Open (Las Vegas) | 2 events, 58 results, 43 matches |
+| 13 | 2017 Pan Am Para Open (San Jose); 2018 European Para Open (Plovdiv); 2019 African (Hurghada), Oceania (Gold Coast), Asian Para Open (Amman) and European (Bari) Para Championships | 6 events, 544 results, 463 matches |
 
 Batch files are in `data/`. Earlier batch files were updated as later batches were loaded, to carry merged name spellings and country-code fixes.
