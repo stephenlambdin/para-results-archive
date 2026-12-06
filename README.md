@@ -27,7 +27,7 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 - **Placements:** World Championships place both semifinal losers third; the Paralympic Games place the two bronze contest winners third. An athlete who won a division unopposed has a gold result row and no match.
 - Scores are winner first; 0:0 and 1:0 scores are stored blank. Events scored on cumulative points (through 2024) have blank scores, as in the senior archive; events scored in rounds (from 2025) store the round score, such as 2:0 or 2:1.
 - **Countries:** Russian athletes competing under neutral codes (RTU, RPC, NPA, AIN and the like) are stored as RUS. Other country codes are kept as printed, so an athlete who changed country (or competed for a refugee team) has one card per country.
-- **Medals-only events:** where no bracket results were published (2022 Paris Para Grand Prix, Dubai 2025 Asian Youth Para Games), the event has medal rows and no matches.
+- **Medals-only events:** where no bracket results were published (2022 Paris Para Grand Prix, 2023 Turkish Open, Dubai 2025 Asian Youth Para Games), the event has medal rows and no matches.
 - **Names** are kept as printed, except where the same athlete was printed differently across events (case, spacing, a truncation or an extra given name or surname); those are stored under one spelling.
 
 ## Batches
@@ -44,5 +44,6 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 | 8 | 2026 U.S. Open (Las Vegas), Presidents Cup Europe (Nuremberg), Presidents Cup Oceania and Australian Open (Gold Coast), Swiss Open (St. Gallen), Brazil Open (Londrina) | 6 events, 239 results, 195 matches |
 | 9 | 2024 Bahrain Para Open (Manama); 2025 Turkish Open (Antalya), British Open (Manchester), Presidents Cup Asia (Tai'an), Rio Open, Presidents Cup Oceania and Australian Open (Gold Coast) | 7 events, 400 results, 342 matches |
 | 10 | 2022 Presidents Cup Europe (Durres); Santiago 2023 Parapan American Games qualification tournament and repechage (Rio de Janeiro); 2023 Pan Am Series Brazil; 2023 European Para Open and Solidarity Center Open (Montargis); 2024 Rio Open; Dubai 2025 Asian Youth Para Games | 8 events, 445 results, 343 matches (Dubai: medals only) |
+| 11 | 2022 Pan Am Series III (Sao Paulo); 2023 Turkish Open (Istanbul); 2023 Presidents Cup Oceania and Australian Open (Brisbane) | 4 events, 187 results, 109 matches (Turkish Open: medals only, K44 and K41) |
 
 Batch files are in `data/`. Earlier batch files were updated as later batches were loaded, to carry merged name spellings and country-code fixes.
