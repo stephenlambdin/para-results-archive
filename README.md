@@ -27,7 +27,7 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 - **Placements:** World Championships place both semifinal losers third; the Paralympic Games place the two bronze contest winners third. An athlete who won a division unopposed has a gold result row and no match.
 - Scores are winner first; 0:0 and 1:0 scores are stored blank. Events scored on cumulative points (through 2024) have blank scores, as in the senior archive; events scored in rounds (from 2025) store the round score, such as 2:0 or 2:1.
 - **Countries:** Russian athletes competing under neutral codes (RTU, RPC, NPA, AIN and the like) are stored as RUS. Other country codes are kept as printed, so an athlete who changed country (or competed for a refugee team) has one card per country.
-- **Medals-only events:** where no bracket results were published (2017 Sofia European Para Open, 2022 Paris Para Grand Prix, 2023 Turkish Open, Dubai 2025 Asian Youth Para Games), the event has medal rows and no matches.
+- **Medals-only events:** where no bracket results were published (2017 Sofia European Para Open, 2019 Antalya World Para Championships, 2022 Paris Para Grand Prix, 2023 Turkish Open, Dubai 2025 Asian Youth Para Games), the event has medal rows and no matches.
 - **Names** are kept as printed, except where the same athlete was printed differently across events (case, spacing, a truncation or an extra given name or surname); those are stored under one spelling.
 
 ## Batches
@@ -48,5 +48,6 @@ The `Roster` tab is empty on purpose: the Athletes tab lists every athlete in th
 | 12 | 2018 and 2019 U.S. Open (Las Vegas) | 2 events, 58 results, 43 matches |
 | 13 | 2017 Pan Am Para Open (San Jose); 2018 European Para Open (Plovdiv); 2019 African (Hurghada), Oceania (Gold Coast), Asian Para Open (Amman) and European (Bari) Para Championships | 6 events, 544 results, 463 matches |
 | 14 | 2017 World Para Championships (London); 2017 IWAS World Games (Vila Real de Santo António); 2017 WTE Open European Para Championships (Sofia); 2019 Pan Am Para Open (Portland) | 4 events, 342 results, 254 matches (Sofia: medals only) |
+| 15 | 2019 World Para Championships (Antalya); Lima 2019 Parapan American Games; 2020 Mexico Open (Mexico City) | 3 events, 131 results, 66 matches (Antalya: medals only) |
 
 Batch files are in `data/`. Earlier batch files were updated as later batches were loaded, to carry merged name spellings and country-code fixes.
